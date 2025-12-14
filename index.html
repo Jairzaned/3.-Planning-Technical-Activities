@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planning Technical Activities - Interactive Module</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        .fade-in { animation: fadeIn 0.4s ease-in-out; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .active-nav {
+            background-color: #eff6ff;
+            color: #2563eb;
+            border-right: 4px solid #2563eb;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 h-screen overflow-hidden flex flex-col md:flex-row">
+
+    <!-- Mobile Header -->
+    <div class="md:hidden bg-white p-4 shadow-sm flex justify-between items-center z-20">
+        <h1 class="font-bold text-blue-700">Planning Activities</h1>
+        <button onclick="toggleSidebar()" class="text-slate-600 focus:outline-none">
+            <i class="fas fa-bars text-xl"></i>
+        </button>
+    </div>
+
+    <!-- Sidebar Navigation -->
+    <aside id="sidebar" class="bg-white w-full md:w-72 h-full shadow-lg transform -translate-x-full md:translate-x-0 transition-transform duration-300 absolute md:relative z-10 flex flex-col">
+        <div class="p-6 border-b border-slate-100">
+            <h1 class="text-xl font-bold text-slate-800 leading-tight">Planning Technical Activities</h1>
+            <p class="text-xs text-slate-500 mt-2">Based on lecture by<br>Sitti Sajirah A. Balahim</p>
+        </div>
+        
+        <nav class="flex-1 overflow-y-auto py-4">
+            <ul class="space-y-1">
+                <li>
+                    <button onclick="showSection('intro')" id="nav-intro" class="w-full text-left px-6 py-3 hover:bg-slate-50 transition-colors active-nav flex items-center">
+                        <i class="fas fa-home w-6 text-center mr-2 text-sm"></i> Introduction
+                    </button>
+                </li>
+                <li>
+                    <button onclick="showSection('nature')" id="nav-nature" class="w-full text-left px-6 py-3 hover:bg-slate-50 transition-colors flex items-center">
+                        <i class="fas fa-leaf w-6 text-center mr-2 text-sm"></i> Nature of Planning
+                    </button>
+                </li>
+                <li>
+                    <button onclick="showSection('defined')" id="nav-defined" class="w-full text-left px-6 py-3 hover:bg-slate-50 transition-colors flex items-center">
+                        <i class="fas fa-book w-6 text-center mr-2 text-sm"></i> Planning Defined
+                    </button>
+                </li>
+                <li>
+                    <button onclick="showSection('process')" id="nav-process" class="w-full text-left px-6 py-3 hover:bg-slate-50 transition-colors flex items-center">
+                        <i class="fas fa-cogs w-6 text-center mr-2 text-sm"></i> The Planning Process
+                    </button>
+                </li>
+                <li>
+                    <button onclick="showSection('levels')" id="nav-levels" class="w-full text-left px-6 py-3 hover:bg-slate-50 transition-colors flex items-center">
+                        <i class="fas fa-sitemap w-6 text-center mr-2 text-sm"></i> Managerial Levels
+                    </button>
+                </li>
+                <li>
+                    <button onclick="showSection('types')" id="nav-types" class="w-full text-left px-6 py-3 hover:bg-slate-50 transition-colors flex items-center">
+                        <i class="fas fa-list-check w-6 text-center mr-2 text-sm"></i> Types of Plans
+                    </button>
+                </li>
+                <li>
+                    <button onclick="showSection('quiz')" id="nav-quiz" class="w-full text-left px-6 py-3 hover:bg-slate-50 transition-colors flex items-center text-blue-600 font-semibold">
+                        <i class="fas fa-question-circle w-6 text-center mr-2 text-sm"></i> Knowledge Check
+                    </button>
+                </li>
+            </ul>
+        </nav>
+
+        <div class="p-4 border-t border-slate-100 text-xs text-slate-400 text-center">
+            Updated: 02/26/2025
+        </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 overflow-y-auto h-full p-6 md:p-10 relative">
+        <div class="max-w-4xl mx-auto">
+
+            <!-- Section: Introduction -->
+            <section id="intro" class="fade-in">
+                <div class="bg-gradient-to-r from-blue-600 to-indigo-700 rounded-2xl p-8 text-white shadow-xl mb-8">
+                    <h2 class="text-3xl font-bold mb-4">Welcome to Planning Technical Activities</h2>
+                    <p class="text-blue-100 text-lg">"If managing an organization is to be pursued vigorously, planning will constitute the most important activity."</p>
+                    <div class="mt-6 flex flex-wrap gap-3">
+                        <button onclick="showSection('nature')" class="bg-white text-blue-700 px-4 py-2 rounded-lg font-semibold hover:bg-blue-50 transition shadow">Start Learning</button>
+                        <button onclick="showSection('quiz')" class="bg-blue-800 bg-opacity-30 border border-blue-400 text-white px-4 py-2 rounded-lg font-semibold hover:bg-blue-800 transition">Take Quiz</button>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                        <div class="w-10 h-10 bg-blue-100 text-blue-600 rounded-full flex items-center justify-center mb-4"><i class="fas fa-bullseye"></i></div>
+                        <h3 class="font-bold text-lg mb-2">Why Plan?</h3>
+                        <p class="text-slate-600">Managers who plan are afforded the opportunity to carefully analyze situations which directly contribute to effective decision-making.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+                        <div class="w-10 h-10 bg-indigo-100 text-indigo-600 rounded-full flex items-center justify-center mb-4"><i class="fas fa-clipboard-list"></i></div>
+                        <h3 class="font-bold text-lg mb-2">Core Objective</h3>
+                        <p class="text-slate-600">This module covers the Nature of Planning, The Planning Process, Managerial Levels, and how to make planning effective.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section: Nature of Planning -->
+            <section id="nature" class="hidden fade-in">
+                <h2 class="text-3xl font-bold text-slate-800 mb-6 border-b pb-4">The Nature of Planning</h2>
+                
+                <div class="bg-orange-50 border-l-4 border-orange-400 p-6 rounded-r-lg mb-8">
+                    <p class="text-orange-900 font-medium italic">"There are many instances when managers are overwhelmed by various activities which at times becloud his/her judgment."</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="bg-white p-6 rounded-xl shadow-lg transform transition hover:scale-[1.01]">
+                        <h3 class="text-xl font-bold text-blue-600 mb-4 flex items-center"><i class="fas fa-shield-alt mr-2"></i> Minimizing Mistakes</h3>
+                        <p class="text-slate-600 leading-relaxed">
+                            To minimize mistakes in decision-making, planning is undertaken. It acts as a safeguard against impulsive or poorly thought-out actions.
+                        </p>
+                    </div>
+                    <div class="bg-white p-6 rounded-xl shadow-lg transform transition hover:scale-[1.01]">
+                        <h3 class="text-xl font-bold text-green-600 mb-4 flex items-center"><i class="fas fa-route mr-2"></i> Methodical Approach</h3>
+                        <p class="text-slate-600 leading-relaxed">
+                            A plan, which is the output of planning, provides a methodical way of achieving desired results. It serves as a roadmap.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="mt-8 bg-slate-100 p-6 rounded-xl">
+                    <h3 class="font-bold text-slate-700 mb-3">The Risk of No Plan</h3>
+                    <p class="text-slate-600">Without a plan, <span class="font-semibold text-red-500">minor tasks may be afforded major attention</span> which may, later on, hinder the accomplishment of primary objectives.</p>
+                </div>
+            </section>
+
+            <!-- Section: Planning Defined -->
+            <section id="defined" class="hidden fade-in">
+                <h2 class="text-3xl font-bold text-slate-800 mb-6 border-b pb-4">Planning Defined</h2>
+                
+                <div class="bg-white rounded-xl shadow-lg overflow-hidden mb-8">
+                    <div class="bg-blue-600 p-4">
+                        <h3 class="text-white font-bold text-lg"><i class="fas fa-quote-left mr-2"></i> Nickels and others define it as:</h3>
+                    </div>
+                    <div class="p-8">
+                        <blockquote class="text-xl text-slate-700 leading-relaxed font-serif">
+                            "The management function that involves <span class="bg-yellow-100 px-1 font-semibold text-yellow-800">anticipating future trends</span> and determining the best strategies and tactics to achieve organizational objectives."
+                        </blockquote>
+                    </div>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-4">
+                    <div class="bg-indigo-50 p-4 rounded-lg text-center">
+                        <i class="fas fa-forward text-3xl text-indigo-500 mb-2"></i>
+                        <h4 class="font-bold text-indigo-900">Futuristic</h4>
+                        <p class="text-sm text-indigo-700">Relates specifically to the future state of the organization.</p>
+                    </div>
+                    <div class="bg-indigo-50 p-4 rounded-lg text-center">
+                        <i class="fas fa-chess-knight text-3xl text-indigo-500 mb-2"></i>
+                        <h4 class="font-bold text-indigo-900">Strategic</h4>
+                        <p class="text-sm text-indigo-700">Determines the best tactics to use.</p>
+                    </div>
+                    <div class="bg-indigo-50 p-4 rounded-lg text-center">
+                        <i class="fas fa-bullseye text-3xl text-indigo-500 mb-2"></i>
+                        <h4 class="font-bold text-indigo-900">Objective</h4>
+                        <p class="text-sm text-indigo-700">Focused entirely on organizational goals.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section: Planning Process -->
+            <section id="process" class="hidden fade-in">
+                <h2 class="text-3xl font-bold text-slate-800 mb-6 border-b pb-4">The Planning Process</h2>
+                
+                <div class="relative">
+                    <!-- Vertical Line -->
+                    <div class="border-l-4 border-blue-200 absolute h-full left-6 md:left-10 top-0"></div>
+
+                    <!-- Step 1 -->
+                    <div class="mb-10 flex items-start relative z-10">
+                        <div class="bg-blue-600 text-white rounded-full w-12 h-12 md:w-20 md:h-20 flex items-center justify-center font-bold text-xl md:text-2xl shadow-lg shrink-0">1</div>
+                        <div class="ml-6 bg-white p-6 rounded-lg shadow-md w-full border border-slate-100">
+                            <h3 class="text-xl font-bold text-slate-800 mb-2">Setting Goals</h3>
+                            <p class="text-slate-600">Setting Organizational, Divisional, or Unit Goals. This is the foundational step where the target destination is defined. Without a goal, the plan has no direction.</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="mb-10 flex items-start relative z-10">
+                        <div class="bg-white border-4 border-blue-600 text-blue-600 rounded-full w-12 h-12 md:w-20 md:h-20 flex items-center justify-center font-bold text-xl md:text-2xl shadow-lg shrink-0">2</div>
+                        <div class="ml-6 bg-white p-6 rounded-lg shadow-md w-full border border-slate-100">
+                            <h3 class="text-xl font-bold text-slate-800 mb-2">Analyzing the Environment</h3>
+                            <p class="text-slate-600">Managers must analyze the current situation and future trends. This involves understanding internal strengths/weaknesses and external opportunities/threats.</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="mb-10 flex items-start relative z-10">
+                        <div class="bg-white border-4 border-blue-600 text-blue-600 rounded-full w-12 h-12 md:w-20 md:h-20 flex items-center justify-center font-bold text-xl md:text-2xl shadow-lg shrink-0">3</div>
+                        <div class="ml-6 bg-white p-6 rounded-lg shadow-md w-full border border-slate-100">
+                            <h3 class="text-xl font-bold text-slate-800 mb-2">Developing Strategies</h3>
+                            <p class="text-slate-600">Determining the best alternatives to achieve the goals. This is where the specific tactics are formulated based on the environmental analysis.</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 4 -->
+                    <div class="flex items-start relative z-10">
+                        <div class="bg-white border-4 border-blue-600 text-blue-600 rounded-full w-12 h-12 md:w-20 md:h-20 flex items-center justify-center font-bold text-xl md:text-2xl shadow-lg shrink-0">4</div>
+                        <div class="ml-6 bg-white p-6 rounded-lg shadow-md w-full border border-slate-100">
+                            <h3 class="text-xl font-bold text-slate-800 mb-2">Implementation & Monitoring</h3>
+                            <p class="text-slate-600">Putting the plan into action and monitoring progress. Adjustments are made as necessary to ensure goals are met.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+             <!-- Section: Managerial Levels -->
+             <section id="levels" class="hidden fade-in">
+                <h2 class="text-3xl font-bold text-slate-800 mb-6 border-b pb-4">Planning at Various Managerial Levels</h2>
+                
+                <div class="flex flex-col items-center justify-center space-y-4 max-w-2xl mx-auto">
+                    
+                    <!-- Top Level -->
+                    <div class="w-full bg-slate-800 text-white p-6 rounded-t-3xl shadow-lg text-center hover:bg-slate-700 transition cursor-pointer group">
+                        <h3 class="text-2xl font-bold text-yellow-400 group-hover:scale-110 transition-transform">Top Management</h3>
+                        <p class="mt-2 text-sm text-slate-300">Strategic Planning</p>
+                        <p class="text-xs text-slate-400 mt-1">Long-term organization-wide goals (1-5+ years)</p>
+                    </div>
+
+                    <!-- Middle Level -->
+                    <div class="w-11/12 bg-blue-700 text-white p-6 shadow-lg text-center hover:bg-blue-600 transition cursor-pointer group">
+                        <h3 class="text-xl font-bold text-white group-hover:scale-110 transition-transform">Middle Management</h3>
+                        <p class="mt-2 text-sm text-blue-200">Tactical Planning</p>
+                        <p class="text-xs text-blue-300 mt-1">Divisional goals, implementation of strategies (6 months - 2 years)</p>
+                    </div>
+
+                    <!-- Lower Level -->
+                    <div class="w-10/12 bg-blue-500 text-white p-6 rounded-b-3xl shadow-lg text-center hover:bg-blue-400 transition cursor-pointer group">
+                        <h3 class="text-lg font-bold text-white group-hover:scale-110 transition-transform">Lower Management</h3>
+                        <p class="mt-2 text-sm text-blue-100">Operational Planning</p>
+                        <p class="text-xs text-blue-200 mt-1">Daily/Weekly tasks, specific unit goals</p>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- Section: Types of Plans -->
+            <section id="types" class="hidden fade-in">
+                <h2 class="text-3xl font-bold text-slate-800 mb-6 border-b pb-4">Types of Plans</h2>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="bg-white border border-slate-200 rounded-lg p-6 hover:shadow-lg transition">
+                        <div class="text-blue-600 text-3xl mb-3"><i class="fas fa-globe"></i></div>
+                        <h3 class="text-xl font-bold mb-2">Strategic Plans</h3>
+                        <p class="text-slate-600">Broad plans developed by top managers to guide the general direction of the organization.</p>
+                    </div>
+                    <div class="bg-white border border-slate-200 rounded-lg p-6 hover:shadow-lg transition">
+                        <div class="text-green-600 text-3xl mb-3"><i class="fas fa-tasks"></i></div>
+                        <h3 class="text-xl font-bold mb-2">Tactical Plans</h3>
+                        <p class="text-slate-600">Designed to implement strategic plans. Usually covers a specific area of the company (e.g., marketing plan).</p>
+                    </div>
+                    <div class="bg-white border border-slate-200 rounded-lg p-6 hover:shadow-lg transition">
+                        <div class="text-orange-600 text-3xl mb-3"><i class="fas fa-stopwatch"></i></div>
+                        <h3 class="text-xl font-bold mb-2">Operational Plans</h3>
+                        <p class="text-slate-600">Specific procedures and processes that occur at the lowest level of the organization.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section: Quiz -->
+            <section id="quiz" class="hidden fade-in">
+                <h2 class="text-3xl font-bold text-slate-800 mb-6 border-b pb-4">Knowledge Check</h2>
+                
+                <div id="quiz-container" class="bg-white rounded-xl shadow-lg p-8 max-w-2xl mx-auto">
+                    <!-- Quiz content injected by JS -->
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <script>
+        // State Management
+        let currentSection = 'intro';
+
+        function showSection(sectionId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('main section');
+            sections.forEach(sec => sec.classList.add('hidden'));
+
+            // Show target section
+            document.getElementById(sectionId).classList.remove('hidden');
+
+            // Update Navigation Styles
+            const navItems = document.querySelectorAll('aside nav button');
+            navItems.forEach(btn => btn.classList.remove('active-nav'));
+            document.getElementById('nav-' + sectionId).classList.add('active-nav');
+
+            // Scroll to top
+            document.querySelector('main').scrollTop = 0;
+
+            // Close mobile menu if open
+            if(window.innerWidth < 768) {
+                document.getElementById('sidebar').classList.add('-translate-x-full');
+            }
+        }
+
+        function toggleSidebar() {
+            const sidebar = document.getElementById('sidebar');
+            sidebar.classList.toggle('-translate-x-full');
+        }
+
+        // Quiz Logic
+        const quizData = [
+            {
+                question: "According to Nickels, planning involves anticipating what?",
+                options: ["Past Mistakes", "Future Trends", "Employee Salaries", "Competitor Actions"],
+                correct: 1
+            },
+            {
+                question: "Which managerial level is typically responsible for Strategic Planning?",
+                options: ["Lower Management", "Middle Management", "Top Management", "Consultants"],
+                correct: 2
+            },
+            {
+                question: "Without a plan, what might happen?",
+                options: ["Profits will double", "Minor tasks may get major attention", "Employees will work harder", "Goals are achieved faster"],
+                correct: 1
+            },
+            {
+                question: "What is the first step in the Planning Process?",
+                options: ["Analyzing Environment", "Developing Strategies", "Setting Goals", "Implementation"],
+                correct: 2
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+
+        function loadQuiz() {
+            const container = document.getElementById('quiz-container');
+            
+            if (currentQuestion >= quizData.length) {
+                container.innerHTML = `
+                    <div class="text-center">
+                        <i class="fas fa-trophy text-6xl text-yellow-400 mb-4"></i>
+                        <h3 class="text-2xl font-bold mb-2">Quiz Completed!</h3>
+                        <p class="text-lg text-slate-600 mb-6">You scored <span class="font-bold text-blue-600">${score}</span> out of <span class="font-bold">${quizData.length}</span></p>
+                        <button onclick="resetQuiz()" class="bg-blue-600 text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition">Retake Quiz</button>
+                    </div>
+                `;
+                return;
+            }
+
+            const data = quizData[currentQuestion];
+            let optionsHtml = '';
+            data.options.forEach((opt, index) => {
+                optionsHtml += `<button onclick="checkAnswer(${index})" class="w-full text-left p-4 rounded-lg border border-slate-200 mb-2 hover:bg-blue-50 transition">${opt}</button>`;
+            });
+
+            container.innerHTML = `
+                <div class="mb-4 flex justify-between text-sm text-slate-500">
+                    <span>Question ${currentQuestion + 1} of ${quizData.length}</span>
+                    <span>Score: ${score}</span>
+                </div>
+                <h3 class="text-xl font-bold text-slate-800 mb-6">${data.question}</h3>
+                <div class="space-y-2">
+                    ${optionsHtml}
+                </div>
+            `;
+        }
+
+        function checkAnswer(selectedIndex) {
+            const data = quizData[currentQuestion];
+            if (selectedIndex === data.correct) {
+                score++;
+                alert("Correct!");
+            } else {
+                alert("Incorrect. The correct answer was: " + data.options[data.correct]);
+            }
+            currentQuestion++;
+            loadQuiz();
+        }
+
+        function resetQuiz() {
+            currentQuestion = 0;
+            score = 0;
+            loadQuiz();
+        }
+
+        // Initialize
+        loadQuiz();
+
+    </script>
+</body>
+</html>
